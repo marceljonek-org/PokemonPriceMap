@@ -1688,6 +1688,38 @@ def test_riftbound_preklep_spiritforced():
         == "rb-spiritforged|booster-box"
 
 
+def test_flowing_fists_sa_zaradi_este_pred_vydanim():
+    """ME07 Flowing Fists vychádza až 5. 2. 2027, ale PGS.sk ho inzeruje od
+    20. 11. 2026. Predobjednávka sa musí zaradiť, inak nám set padá do
+    unknown.csv a prvé ceny na trhu nevidíme."""
+    def _k(n):
+        h = classify.classify(n)
+        return f"{h.edition.id}|{h.format.id}" if h else None
+    assert _k("Pokémon TCG: ME07 Flowing Fists - Elite Trainer Box") \
+        == "flowing-fists|etb"
+    assert _k("Pokémon Flowing Fists Booster Box") == "flowing-fists|booster-box"
+    assert _k("Pokémon ME07 Booster") == "flowing-fists|booster"
+    # Kód susedného setu sa nesmie pliecť do ME07.
+    assert _k("Pokémon TCG: ME06 Delta Reign - Elite Trainer Box") \
+        == "delta-reign|etb"
+
+
+def test_nevydany_set_nehlasi_zaporny_vek():
+    """Edícia s dátumom v budúcnosti nesmie vyzerať ako vyradená z tlače —
+    `in_print` musí zostať True, inak by dostala bonus za ukončenú tlač."""
+    from datetime import date
+    import scrape
+    e = classify.edition_by_id("flowing-fists")
+    assert e is not None and e.released
+    dni = (date.today() - date.fromisoformat(e.released)).days
+    in_print = dni < scrape.IN_PRINT_DAYS
+    assert in_print is True, "nevydaný set sa tvári ako po ukončení tlače"
+    fmt = classify.format_by_id("booster-box")
+    rating, preco = scrape.investment_rating(e, fmt, in_print, dni)
+    assert "po ukončení tlače" not in preco
+    assert "na trhu vyše roka" not in preco
+
+
 def test_delta_reign_preklep_delta_rain():
     """Set ME06 sa volá Delta Reign; hokejovekarticky.cz píše „Delta Rain".
     Im to dnes prejde len vďaka kódu ME06 v názve — iný eshop s tým istým

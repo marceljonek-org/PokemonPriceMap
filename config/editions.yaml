@@ -84,6 +84,25 @@ editions:
     # prepadol. Správne je Delta Reign.
     patterns: ["delta\\s+reign", "delta\\s+rain", "mega\\s+reign", "\\bme\\s*0?6\\b"]
 
+  # ME07 ešte nevyšiel — vychádza 5. 2. 2027. Je tu zámerne dopredu:
+  # PGS.sk inzeruje „ME07 Flowing Fists - Elite Trainer Box" od 20. 11. 2026
+  # a bez tohto zápisu nám tá predobjednávka padá do data/unknown.csv.
+  #
+  # Dátum nie je oficiálne potvrdený The Pokémon Company — 5. 2. 2027 uvádza
+  # PokeBeach (20. 10. 2026) a preberajú ho prehľady setov; predpremiéry
+  # od 23. 1. 2027. Keď príde potvrdenie, dátum tu over.
+  #
+  # `tier` úmyselne chýba: investičný rozbor pre nevydaný set neexistuje,
+  # takže appka ho označí ako „bez investičného rozboru". Keď si úroveň
+  # doplníš do edicie-s-vysokym-investicnym-potencialom.md, dopíš ju sem.
+  - id: flowing-fists
+    name: Flowing Fists
+    code: ME07
+    series: ME
+    note: Siedmy set Mega Evolution, ťahák Mega Lucario Z ex
+    released: 2027-02-05
+    patterns: ["flowing\\s+fists", "\\bme\\s*0?7\\b"]
+
   # ---------------- Výročný set ----------------
   - id: 30th-celebration
     name: 30th Celebration
